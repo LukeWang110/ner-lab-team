@@ -1,0 +1,46 @@
+[
+  {
+    "title": "English",
+    "text": "Alice Chen joined Northwind Labs in Seattle."
+  },
+  {
+    "title": "Chinese",
+    "text": "张伟在上海加入了星河科技有限公司。"
+  },
+  {
+    "title": "Mixed",
+    "text": "Mia Zhou 代表 Blue River Bank 在 London 与陈磊会面。"
+  },
+  {
+    "title": "Arabic name",
+    "text": "جدو حمدان أحمد محمد",
+    "target": "جدو حمدان أحمد محمد",
+    "label": "person",
+    "start": 0,
+    "end": 19
+  },
+  {
+    "title": "Arabic sentence",
+    "text": "يرجى مراجعة الاسم الوارد في المرفق: جدو حمدان أحمد محمد.",
+    "target": "جدو حمدان أحمد محمد",
+    "label": "person",
+    "start": 36,
+    "end": 55
+  },
+  {
+    "title": "Four languages",
+    "text": "上海团队请李明核对翻译费。 | يرجى مراجعة الاسم الوارد في المرفق: جدو حمدان أحمد محمد. | 서울 담당자 김민수 확인 요청. | Maya Chen at Northwind Labs will review the invoice.",
+    "target": "جدو حمدان أحمد محمد",
+    "label": "person",
+    "start": 52,
+    "end": 71
+  },
+  {
+    "title": "Four languages + noise",
+    "text": "[TEST] INV#A07-119 // USD 1,280.00 | 上海团队请李明核对翻译费。 | يرجى مراجعة الاسم الوارد في المرفق: جدو حمدان أحمد محمد. | REF=٠٧١٩ ** | 서울 담당자 김민수 확인 요청. | Maya Chen at Northwind Labs will review the invoice. | v2_FINAL.pdf #QA",
+    "target": "جدو حمدان أحمد محمد",
+    "label": "person",
+    "start": 89,
+    "end": 108
+  }
+]

@@ -1,0 +1,96 @@
+NER LAB TEAM  1.2    |    Local named entity recognition
+========================================================
+
+Unzip the whole folder to a writable location. Keep all files together.
+Use synthetic or approved test data. No API key or account is required.
+
+APPLE SILICON MAC   |   Build target macOS 14 or later
+
+1. Open NER-Lab-Team.app. Select Apple NLTagger to try a sample offline.
+2. To reproduce the multilingual test, select GLiNER2.5 Multi and then
+   Install GLiNER. The installer uses Python 3 with venv and pip to get
+   uv and a local Python 3.12 environment. Keep the window open.
+3. Choose Load Sample > Four languages + noise. Click Extract Entities.
+
+If you already have Python 3.12, the portable launcher below is also an
+option. The native app is ad hoc signed and has not been notarized. If
+your organization's security settings block it, ask IT to review the
+included source or use an approved Python environment. Do not disable
+security controls. For installation details run ./Install-GLiNER.command
+from the extracted directory. To rebuild with Xcode, run ./build.command.
+
+WINDOWS x64   |   Python 3.12 with pip and Tk
+
+Open Start-Windows.cmd. It creates an isolated environment, downloads
+the dependencies and model on first use, runs a smoke test, and opens
+the GLiNER interface. Select a sample and click Extract Entities.
+If you use a terminal, run the following in the extracted folder.
+
+    py -3.12 start.py
+
+LINUX x64 OR PORTABLE PYTHON   |   Python 3.12 with venv, pip and Tk
+
+    python3.12 start.py
+
+If Tk is unavailable, use batch mode. Apple NLTagger is Mac-only.
+The Python interface runs GLiNER. Windows and Linux launchers are
+provided as source and have not been tested on those operating systems.
+
+FIRST RUN AND LOCAL DATA
+
+The ZIP does not contain a Python runtime or model weights. First-time
+setup needs access to PyPI and Hugging Face, and may need a Python
+runtime download on macOS. Allow several GB of free space. The model
+alone is approximately 1.17 GB. Startup checks the weights at install
+time using SHA-256. After setup the app loads the model from the local
+folder and runs CPU inference offline. Keep the folder in place after
+installation. Extract a fresh copy of the ZIP for another computer.
+
+Custom text stays in the local app. Copy JSON writes predictions to the
+system clipboard. Batch mode saves predictions for built-in samples only.
+No server, cloud inference, watchlist lookup or automated decisions.
+Do not redistribute a populated installation directory.
+
+REPRODUCE THE TEST
+
+Use the following entity types in this order at a threshold of 0.50.
+
+    person, organization, location
+
+Compare Arabic name, Arabic sentence, Four languages, and Four languages
++ noise. Look for one person covering the entire reference name. The
+four-language pair differs only in the added invoice, amount, reference,
+punctuation and file markers. A missed or split name is a model result.
+The setup smoke test only checks that the model can return entities.
+
+The examples are fictional. One Arabic name comes from the public OFAC
+notice of February 19, 2026, record 57017. No transaction is alleged.
+https://ofac.treasury.gov/recent-actions/20260219
+https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57017
+
+See samples.json for exact text and reference spans. Offsets count
+Unicode code points starting at zero and exclude the end position.
+The output scores describe extraction confidence. They cannot establish
+whether two identities match. This lab does not determine sanctions status.
+
+OPTIONAL BATCH TEST   |   No Tk required
+
+Run from this folder. First run installs the same dependencies.
+    Windows          py -3.12 start.py --batch
+    Linux            python3.12 start.py --batch
+    Mac after setup  .local-ner/runtime/bin/python start.py --batch
+
+The command writes Sample-results-*.json here. Only the four Arabic
+target cases have a reference span. The other three are smoke tests.
+For a check without downloads, run Python 3.12 with start.py --check.
+
+TECHNICAL NOTES
+
+GLiNER2.5 Multi, Fastino, Apache-2.0. The installer retrieves this revision
+https://huggingface.co/fastino/gliner2.5-multi-v1/tree/7b005274e82da37dcf1f5fd9d6a2ef413c6a004c
+Runtime and direct dependencies are specified in requirements.txt.
+The lab uses the character splitter for text containing Han characters
+and the whitespace splitter otherwise. Comparing Arabic-only with mixed
+text changes both context and splitting. Use the four-language pair
+to isolate the effect of the added noise. Keep labels and threshold fixed.
+The 240-character limit applies to custom input. Scores may vary by system.

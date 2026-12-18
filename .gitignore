@@ -1,0 +1,13 @@
+.DS_Store
+._*
+.env
+.env.*
+.venv/
+.local-ner/
+.build/
+__pycache__/
+*.py[cod]
+*.app/
+*.safetensors
+*.zip
+Sample-results-*.json
